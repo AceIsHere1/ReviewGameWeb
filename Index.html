@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameReview Archive</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #050508; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; padding: 40px 20px; }
+        h1 { text-align: center; margin-bottom: 50px; color: #fff; }
+
+        .review-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            max-width: 1200px; 
+            margin: auto; 
+        }
+
+        .review-card { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid #333; transition: 0.3s; }
+        .review-card:hover { border-color: #e52e71; transform: translateY(-5px); }
+        
+        .thumb { height: 200px; background-size: cover; background-position: center; }
+        .content { padding: 20px; }
+        .content h3 { margin-bottom: 10px; }
+        
+        .btn-read { display: block; text-align: center; padding: 12px; background: #e52e71; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 15px; }
+        .btn-read:hover { background: #c2275f; }
+    </style>
+</head>
+<body>
+
+    <h1>GameReview Archive</h1>
+
+    <main class="review-grid">
+        <article class="review-card">
+            <div class="thumb" style="background-image: url('rdr2.png');"></div>
+            <div class="content">
+                <h3>Red Dead Redemption 2</h3>
+                <p>Mahakarya naratif Rockstar dengan ekosistem dunia yang sangat hidup.</p>
+                <a href="review-rdr2.html" class="btn-read">Read Full Review</a>
+            </div>
+        </article>
+
+        <article class="review-card">
+            <div class="thumb" style="background-image: url('Honkai.png');"></div>
+            <div class="content">
+                <h3>Honkai: Star Rail</h3>
+                <p>Perjalanan kosmik dengan sistem turn-based yang taktis dan lore yang dalam.</p>
+                <a href="review-hsr.html" class="btn-read">Read Full Review</a>
+            </div>
+        </article>
+
+        <article class="review-card">
+            <div class="thumb" style="background-image: url('Pragmata.jpeg');"></div>
+            <div class="content">
+                <h3>Pragmata</h3>
+                <p>Misteri dystopian yang memikat dengan mekanik yang menantang hukum fisika.</p>
+                <a href="review-pragmata.html" class="btn-read">Read Full Review</a>
+            </div>
+        </article>
+
+        <article class="review-card">
+            <div class="thumb" style="background-image: url('LogoForza6.jpg');"></div>
+            <div class="content">
+                <h3>Forza Horizon 6</h3>
+                <p>Definisi baru dari kebebasan berkendara dengan grafis yang memukau.</p>
+                <a href="review-forza 6.html" class="btn-read">Read Full Review</a>
+            </div>
+        </article>
+    </main>
+
+</body>
+</html>

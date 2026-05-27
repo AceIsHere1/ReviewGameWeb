@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review: Honkai Star Rail</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      
+        body { 
+            background: linear-gradient(to bottom, #0d0914, #1a102e, #050508); 
+            color: #e0e0e0; 
+            font-family: 'Rajdhani', sans-serif; 
+            margin: 0;
+            padding-bottom: 80px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        #star-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; 
+            pointer-events: none; 
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 100px; height: 2px;
+            background: linear-gradient(-45deg, #e52e71, rgba(0, 0, 255, 0));
+            border-radius: 999px;
+            filter: drop-shadow(0 0 6px #e52e71);
+            animation: shooting 3s linear infinite;
+        }
+
+        .star::before {
+            content: ''; position: absolute; top: 50%; right: 0;
+            transform: translateY(-50%); width: 10px; height: 10px;
+            background: #fff; border-radius: 50%;
+            box-shadow: 0 0 15px #fff, 0 0 30px #e52e71;
+        }
+
+        @keyframes shooting {
+            0% { transform: translateX(200px) translateY(-200px) rotate(45deg); opacity: 1; }
+            100% { transform: translateX(-800px) translateY(800px) rotate(45deg); opacity: 0; }
+        }
+
+   
+        .content-wrapper {
+            position: relative;
+            z-index: 1; 
+        }
+
+        .container { max-width: 900px; margin: auto; padding: 40px 20px; }
+        .back-btn { display: inline-block; color: #b47eee; margin-bottom: 20px; text-decoration: none; font-weight: bold; font-size: 1.1rem; }
+        .back-btn:hover { color: #e52e71; }
+
+        .hero-img {
+            width: 100%;
+            height: 100vh; 
+            background-image: url('LoadingScreen.png'); 
+            background-size: cover;
+            background-position: center center; 
+            background-attachment: fixed; 
+            margin-bottom: 40px;
+            box-shadow: inset 0 -150px 100px -50px #050508; 
+        }
+
+        h1 { font-size: 3.5rem; margin-bottom: 10px; color: #e52e71; text-transform: uppercase; letter-spacing: 2px; }
+        .subtitle { font-size: 1.2rem; color: #aaa; font-style: italic; margin-bottom: 40px; }
+
+        h2 { font-size: 2rem; color: #fff; margin: 40px 0 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        p { font-size: 1.1rem; margin-bottom: 20px; color: #ccc; }
+
+     
+        .z-row { display: flex; align-items: center; gap: 30px; margin-bottom: 40px; }
+        .z-row.reverse { flex-direction: row-reverse; }
+        .z-text { flex: 1; }
+        .z-img { flex: 1; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 25px rgba(229, 46, 113, 0.2); border: 1px solid rgba(229, 46, 113, 0.3); }
+        .z-img img { width: 100%; display: block; }
+
+     
+        .verdict-box {
+            background: rgba(13, 9, 20, 0.8);
+            backdrop-filter: blur(5px);
+            border: 1px solid #e52e71;
+            border-left: 8px solid #e52e71;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 60px;
+        }
+        
+        .verdict-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .verdict-title { font-size: 2rem; color: #fff; margin: 0; }
+        .verdict-score { font-size: 3rem; font-weight: bold; color: #e52e71; text-shadow: 0 0 15px rgba(229, 46, 113, 0.5); }
+        .verdict-summary { color: #ccc; font-size: 1.1rem; }
+
+      
+        .music-btn {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            border-radius: 50%; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer; z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.4s; color: white; font-size: 20px;
+        }
+        .music-btn:hover { transform: scale(1.1); border-color: #e52e71; }
+        .music-btn.playing { border-color: #e52e71; box-shadow: 0 0 20px #e52e71; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        @media (max-width: 768px) {
+            .z-row, .z-row.reverse { flex-direction: column; }
+            h1 { font-size: 2.5rem; }
+            .hero-img { background-attachment: scroll; height: 50vh; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container untuk partikel bintang jatuh (Di belakang konten) -->
+    <div id="star-container"></div>
+
+    <!-- Konten Utama (Di depan bintang) -->
+    <div class="content-wrapper">
+        
+       
+        <div class="hero-img"></div>
+
+        <div class="container">
+            <a href="index.html" class="back-btn">← Back to Archive</a>
+            
+            <h1>Honkai: Star Rail</h1>
+            <p class="subtitle">Perjalanan kosmik epik yang menghidupkan kembali pesona sistem turn-based taktis.</p>
+
+            <article>
+                <h2>1. Lore & Pembangunan Karakter</h2>
+                <p>Mengambil latar di alam semesta yang luas, game ini berhasil menyeimbangkan skala kosmik yang masif dengan intrik karakter yang intim. Desain narasinya memikat, dari misteri Stellaron hingga faksi-faksi yang saling bertarung demi filosofi mereka sendiri. Karakter-karakternya dieksekusi dengan kedalaman psikologis yang jarang ditemukan di genre ini.</p>
+                <p>Dialognya ditulis dengan sangat tajam, memberikan ruang bagi pemain untuk memilih opsi yang humoris maupun serius, membuat ikatan dengan kru Astral Express terasa sangat organik.</p>
+            </article>
+
+            <article>
+                <h2>2. Gameplay & Mekanik</h2>
+                
+                <div class="z-row">
+                    <div class="z-text">
+                        <h3>Sistem Turn-Based yang Modern</h3>
+                        <p>Mengusung sistem <em>turn-based combat</em>, pertarungan di game ini mengandalkan sinergi dan manipulasi <em>turn order</em> (urutan giliran) alih-alih sekadar angka <em>damage</em>. Keberadaan mekanik <em>Weakness Break</em> memaksa pemain untuk benar-benar memahami peran setiap elemen dan <em>Path</em>. Ini bukan sekadar pertarungan, melainkan teka-teki taktis yang dinamis.</p>
+                    </div>
+                    <div class="z-img">
+                        <img src="HSR Combat.png" alt="HSR Combat">
+                    </div>
+                </div>
+
+                <div class="z-row reverse">
+                    <div class="z-text">
+                        <h3>Presentasi Visual & Audio</h3>
+                        <p>Kualitas <em>rendering</em> cel-shaded yang disajikan sangat mulus, membawa desain estetika anime ke tingkat AAA. Efek partikel saat melancarkan <em>Ultimate</em> terasa sangat memuaskan (*impactful*). Ditambah lagi, komposisi musik orkestra dan elektronik di setiap planet berhasil menangkap identitas dan budaya dari masing-masing wilayah yang kita singgahi.</p>
+                    </div>
+                    <div class="z-img">
+                        <img src="VisualHsr.png" alt="HSR Visuals">
+                    </div>
+                </div>
+            </article>
+
+            <div class="verdict-box">
+                <div class="verdict-header">
+                    <h2 class="verdict-title">The Verdict</h2>
+                    <div class="verdict-score">9.5/10</div>
+                </div>
+                <div class="verdict-summary">
+                    <p><strong>Pros:</strong> Lore fiksi ilmiah yang kompleks, desain karakter kelas atas, dan sistem pertarungan <em>turn-based</em> yang sangat <em>rewarding</em> secara taktis.</p>
+                    <p><strong>Cons:</strong> Eksplorasi dunianya tidak sepenuhnya <em>seamless</em> karena masih dibatasi oleh instancing dan <em>loading screen</em> antar area.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+  
+    <audio id="bgm" loop>
+        <source src="Star Rail · Main Theme (Login Menu BGM) - Honkai_ Star Rail 1.0 OST [o1XvMwk9HCg].mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-control" class="music-btn">🎵</button>
+
+    <script>
+      
+        const starContainer = document.getElementById('star-container');
+        const starCount = 25; 
+
+        for (let i = 0; i < starCount; i++) {
+            let star = document.createElement('div');
+            star.classList.add('star');
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            star.style.animationDuration = 2 + Math.random() * 3 + 's';
+            starContainer.appendChild(star);
+        }
+
+       
+        const audio = document.getElementById("bgm");
+        const btn = document.getElementById("music-control");
+        btn.onclick = function() {
+            if(audio.paused) { audio.play(); btn.innerHTML = "⏸"; btn.classList.add("playing"); } 
+            else { audio.pause(); btn.innerHTML = "🎵"; btn.classList.remove("playing"); }
+        }
+    </script>
+</body>
+</html>

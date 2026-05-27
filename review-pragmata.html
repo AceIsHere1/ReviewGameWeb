@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review: Pragmata</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+
+        body { 
+            background: linear-gradient(to bottom, #020813, #001e3c, #050508); 
+            color: #e0e0e0; 
+            font-family: 'Rajdhani', sans-serif; 
+            margin: 0;
+            padding-bottom: 80px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        #antigrav-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; 
+            pointer-events: none; 
+            overflow: hidden;
+        }
+
+        .dust {
+            position: absolute;
+            background: rgba(0, 229, 255, 0.4);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+            animation: floatUp linear infinite;
+        }
+
+        /* Animasi melayang lambat ke atas ala nol gravitasi */
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            30% { opacity: 0.8; }
+            70% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* --- WRAPPER KONTEN UTAMA --- */
+        .content-wrapper {
+            position: relative;
+            z-index: 1; 
+        }
+
+        .container { max-width: 900px; margin: auto; padding: 40px 20px; }
+        .back-btn { display: inline-block; color: #00e5ff; margin-bottom: 20px; text-decoration: none; font-weight: bold; font-size: 1.1rem; }
+        .back-btn:hover { color: #fff; text-shadow: 0 0 10px #00e5ff; }
+
+        .hero-img {
+            width: 100%;
+            height: 100vh; 
+            background-image: url('Pragmata.jpeg');
+            background-size: cover;
+            background-position: center center; 
+            background-attachment: fixed; 
+            margin-bottom: 40px;
+            box-shadow: inset 0 -150px 100px -50px #050508; 
+        }
+
+        h1 { font-size: 3.5rem; margin-bottom: 10px; color: #00e5ff; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
+        .subtitle { font-size: 1.2rem; color: #aaa; font-style: italic; margin-bottom: 40px; }
+
+        h2 { font-size: 2rem; color: #fff; margin: 40px 0 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; border-image: linear-gradient(to right, #00e5ff, transparent) 1; }
+        p { font-size: 1.1rem; margin-bottom: 20px; color: #ccc; }
+
+    
+        .z-row { display: flex; align-items: center; gap: 30px; margin-bottom: 40px; }
+        .z-row.reverse { flex-direction: row-reverse; }
+        .z-text { flex: 1; }
+        .z-img { flex: 1; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 25px rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.2); }
+        .z-img img { width: 100%; display: block; filter: contrast(1.1) brightness(0.9); }
+
+    
+        .verdict-box {
+            background: rgba(2, 8, 19, 0.8);
+            backdrop-filter: blur(5px);
+            border: 1px solid #00e5ff;
+            border-left: 8px solid #00e5ff;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 60px;
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1);
+        }
+        
+        .verdict-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .verdict-title { font-size: 2rem; color: #fff; margin: 0; }
+        .verdict-score { font-size: 3rem; font-weight: bold; color: #00e5ff; text-shadow: 0 0 20px rgba(0, 229, 255, 0.6); }
+        .verdict-summary { color: #ccc; font-size: 1.1rem; }
+
+    
+        .music-btn {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            border-radius: 50%; background: rgba(0, 229, 255, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 229, 255, 0.2); cursor: pointer; z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.4s; color: white; font-size: 20px;
+        }
+        .music-btn:hover { transform: scale(1.1); border-color: #00e5ff; background: rgba(0, 229, 255, 0.1); }
+        .music-btn.playing { border-color: #00e5ff; box-shadow: 0 0 20px #00e5ff; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        @media (max-width: 768px) {
+            .z-row, .z-row.reverse { flex-direction: column; }
+            h1 { font-size: 2.5rem; }
+            .hero-img { background-attachment: scroll; height: 50vh; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="antigrav-container"></div>
+
+    <div class="content-wrapper">
+        
+        <div class="hero-img"></div>
+
+        <div class="container">
+            <a href="index.html" class="back-btn">← Back to Archive</a>
+            
+            <h1>Pragmata</h1>
+            <p class="subtitle">Sebuah misteri sci-fi dystopian yang memutarbalikkan hukum fisika di permukaan bulan.</p>
+
+            <article>
+                <h2>1. Atmosfer & Pembangunan Dunia</h2>
+                <p>Capcom membawa kita ke masa depan yang absurd dan memikat. Berlatar di bumi yang hancur dan koloni bulan yang dipenuhi anomali, Pragmata menyajikan rasa isolasi yang sangat kuat. Hubungan antara protagonis yang terbungkus baju astronaut berat dengan Diana, gadis kecil yang memiliki kemampuan memanipulasi kode realitas, menjadi inti dari misteri naratifnya.</p>
+                <p>Dunia ini terasa asing sekaligus familier. Lanskap kota yang tercabut dari akarnya dan melayang di udara memberikan identitas visual yang langsung memisahkan game ini dari judul <em>sci-fi</em> lainnya.</p>
+            </article>
+
+            <article>
+                <h2>2. Mekanik & Eksplorasi</h2>
+                
+                <div class="z-row">
+                    <div class="z-text">
+                        <h3>Simulasi Gravitasi Dinamis</h3>
+                        <p>Nilai jual utama permainan ini terletak pada manipulasi fisika dan gravitasi. Pemain harus beradaptasi dengan lingkungan di mana atas dan bawah bisa bertukar dalam sekejap. Menggunakan teknologi hologram untuk menciptakan jalur, perisai, atau senjata dinamis membuat setiap pertempuran terasa seperti memecahkan <em>puzzle</em> spasial di tengah ruang hampa udara.</p>
+                    </div>
+                    <div class="z-img">
+                        <img src="Hugh.jpeg" alt="Pragmata Zero Gravity Gameplay">
+                    </div>
+                </div>
+
+                <div class="z-row reverse">
+                    <div class="z-text">
+                        <h3>Audiovisual Terobosan RE Engine</h3>
+                        <p>Ditenagai oleh iterasi terbaru RE Engine, kualitas <em>ray-tracing</em> dan detail pantulan pada helm astronaut benar-benar memperlihatkan standar <em>next-gen</em>. Desain suara memainkan peran krusial; kontras antara keheningan hampa udara dan dentuman mekanis yang berat menciptakan ketegangan psikologis yang konstan.</p>
+                    </div>
+                    <div class="z-img">
+                        <img src="Diana.jpeg" alt="Pragmata RE Engine Visuals">
+                    </div>
+                </div>
+            </article>
+
+            <div class="verdict-box">
+                <div class="verdict-header">
+                    <h2 class="verdict-title">The Verdict</h2>
+                    <div class="verdict-score">8.5/10</div>
+                </div>
+                <div class="verdict-summary">
+                    <p><strong>Pros:</strong> Arahan seni visual yang sangat unik, manipulasi gravitasi yang inovatif, serta <em>chemistry</em> yang terbangun apik tanpa banyak kata antara kedua protagonis.</p>
+                    <p><strong>Cons:</strong> Transisi pergeseran gravitasi yang cepat berpotensi menyebabkan disorientasi (motion sickness) bagi sebagian pemain.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <audio id="bgm" loop>
+        <source src="Pragmata [OST] - Title Screen Theme - Main Menu BGM [HQ] [Wc7RkFQR06E].mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-control" class="music-btn">🎵</button>
+
+    <script>
+        // --- SCRIPT ANTI-GRAVITY DUST ---
+        const dustContainer = document.getElementById('antigrav-container');
+        const particleCount = 40; 
+
+        for (let i = 0; i < particleCount; i++) {
+            let dust = document.createElement('div');
+            dust.classList.add('dust');
+            
+            // Ukuran debu bervariasi
+            let size = Math.random() * 4 + 1; 
+            dust.style.width = size + 'px';
+            dust.style.height = size + 'px';
+            
+            // Posisi X acak
+            dust.style.left = Math.random() * 100 + 'vw';
+            
+            // Waktu mulai dan kecepatan bervariasi (lambat)
+            dust.style.animationDelay = Math.random() * 10 + 's';
+            dust.style.animationDuration = 10 + Math.random() * 15 + 's'; 
+            
+            dustContainer.appendChild(dust);
+        }
+
+        // --- SCRIPT MUSIC PLAYER ---
+        const audio = document.getElementById("bgm");
+        const btn = document.getElementById("music-control");
+        btn.onclick = function() {
+            if(audio.paused) { audio.play(); btn.innerHTML = "⏸"; btn.classList.add("playing"); } 
+            else { audio.pause(); btn.innerHTML = "🎵"; btn.classList.remove("playing"); }
+        }
+    </script>
+</body>
+</html>
